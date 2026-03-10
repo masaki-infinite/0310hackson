@@ -2,6 +2,28 @@
 
 A Java web application built with Struts 1.x, Hibernate 3.6, and MySQL 5.7.
 
+## Quick Start (Docker)
+
+```bash
+# ワンライナーでビルド＆起動（初回は JDK・依存ライブラリのダウンロードで数分かかります）
+./bin/docker-start.sh
+```
+
+または手動で（コマンドは1行ずつ実行してください）:
+
+```bash
+./scripts/download-deps.sh
+./.devcontainer/scripts/download-jdk.sh .devcontainer
+docker compose --profile build run --rm builder
+docker compose up -d
+```
+
+**アクセス先:**
+- アプリケーション: http://localhost:8080/legacy-app/
+- phpMyAdmin: http://localhost:8082
+
+**停止:** `docker compose down`
+
 ## Quick Start (Dev Container)
 
 ```bash
